@@ -1,0 +1,404 @@
+{
+  "earth": {
+    "NRLMSIS2_solar_min": {
+      "Macro": {
+        "h_K_km": 75.75839742396886,
+        "h_K_iso_km": 92.18433425457185,
+        "E_H_direct_km": 16.425936830602993,
+        "h_Berend_km": 115.4541434301585,
+        "V_eq_Berend_m_s": 7835.2733533297915,
+        "h_cont_Kn0p01_km": 89.82223686397973,
+        "Kn_at_h_K": 0.0009620092846701864,
+        "Delta_h_inv_km": 14.063839440010867,
+        "h_sens_5e-3_km": 110.10112209315653,
+        "h_sens_1e-4_km": 148.08287155683863,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 76.99997597113932,
+            "h_true_equipartition_km": 74.65258261207617
+          },
+          "counter_west": {
+            "h_proxy_km": 74.81762145141003,
+            "h_true_equipartition_km": 76.79608847365448
+          }
+        }
+      },
+      "Micro": {
+        "h_K_km": 93.54285283271876,
+        "h_K_iso_km": 118.4272284850086,
+        "E_H_direct_km": 24.884375652289833,
+        "h_Berend_km": 136.6683684677812,
+        "V_eq_Berend_m_s": 7818.074247352889,
+        "h_cont_Kn0p01_km": 74.19951608338086,
+        "Kn_at_h_K": 0.2514222155932094,
+        "Delta_h_inv_km": -19.343336749337904,
+        "h_sens_5e-3_km": 134.37592444582955,
+        "h_sens_1e-4_km": 220.051161502061,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 94.71313049660522,
+            "h_true_equipartition_km": 92.49312957878733
+          },
+          "counter_west": {
+            "h_proxy_km": 92.65060370175931,
+            "h_true_equipartition_km": 94.52071299344755
+          }
+        }
+      }
+    },
+    "NRLMSIS2_solar_mean": {
+      "Macro": {
+        "h_K_km": 75.92999711791198,
+        "h_K_iso_km": 92.76604800104867,
+        "E_H_direct_km": 16.836050883136704,
+        "h_Berend_km": 116.11266426942919,
+        "V_eq_Berend_m_s": 7834.839416247035,
+        "h_cont_Kn0p01_km": 90.46151448812996,
+        "Kn_at_h_K": 0.0009698497340803925,
+        "Delta_h_inv_km": 14.531517370217989,
+        "h_sens_5e-3_km": 110.82742312182536,
+        "h_sens_1e-4_km": 151.21427126132238,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 77.22984774352344,
+            "h_true_equipartition_km": 74.76710555613866
+          },
+          "counter_west": {
+            "h_proxy_km": 74.94081380356732,
+            "h_true_equipartition_km": 77.01711826473657
+          }
+        }
+      },
+      "Micro": {
+        "h_K_km": 94.43519611775395,
+        "h_K_iso_km": 119.1919743429725,
+        "E_H_direct_km": 24.756778225218557,
+        "h_Berend_km": 137.52764830038544,
+        "V_eq_Berend_m_s": 7817.016812387209,
+        "h_cont_Kn0p01_km": 74.23131029718033,
+        "Kn_at_h_K": 0.2516133942143409,
+        "Delta_h_inv_km": -20.203885820573618,
+        "h_sens_5e-3_km": 135.97783942724425,
+        "h_sens_1e-4_km": 243.72125726883317,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 95.66033032666994,
+            "h_true_equipartition_km": 93.32693707662378
+          },
+          "counter_west": {
+            "h_proxy_km": 93.49342802841385,
+            "h_true_equipartition_km": 95.46013981716659
+          }
+        }
+      }
+    },
+    "NRLMSIS2_solar_max": {
+      "Macro": {
+        "h_K_km": 75.7484155225621,
+        "h_K_iso_km": 92.18433425457185,
+        "E_H_direct_km": 16.435918732009757,
+        "h_Berend_km": 115.72551646133452,
+        "V_eq_Berend_m_s": 7835.0389492912855,
+        "h_cont_Kn0p01_km": 89.96136309044479,
+        "Kn_at_h_K": 0.0009624737071155144,
+        "Delta_h_inv_km": 14.2129475678827,
+        "h_sens_5e-3_km": 110.35046330190553,
+        "h_sens_1e-4_km": 151.42922994401843,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 76.98122492117214,
+            "h_true_equipartition_km": 74.64783043682702
+          },
+          "counter_west": {
+            "h_proxy_km": 74.81225002422654,
+            "h_true_equipartition_km": 76.77892723330143
+          }
+        }
+      },
+      "Micro": {
+        "h_K_km": 93.85285043702766,
+        "h_K_iso_km": 118.4272284850086,
+        "E_H_direct_km": 24.57437804798095,
+        "h_Berend_km": 136.8044050679231,
+        "V_eq_Berend_m_s": 7817.297461414318,
+        "h_cont_Kn0p01_km": 74.19535031911661,
+        "Kn_at_h_K": 0.2510961647193612,
+        "Delta_h_inv_km": -19.65750011791104,
+        "h_sens_5e-3_km": 135.4794533726433,
+        "h_sens_1e-4_km": 258.7818584054686,
+        "rotation": {
+          "co_east": {
+            "h_proxy_km": 95.03218112434583,
+            "h_true_equipartition_km": 92.77742985864043
+          },
+          "counter_west": {
+            "h_proxy_km": 92.93972829455173,
+            "h_true_equipartition_km": 94.83976478608564
+          }
+        }
+      }
+    },
+    "COESA_US76_0_86km_Macro": {
+      "h_K_real_km": 76.6609112639232,
+      "h_K_iso_km": 89.16227969314669,
+      "E_H_direct_km": 12.501368429223497,
+      "E_H_eq7_integral_km": 12.615704676546361,
+      "E_H_with_radius_ratio_km": 12.632019885105775,
+      "Kn_at_h_K_Macro": 0.0009644302370226791
+    }
+  },
+  "titan": {
+    "entry_density_rows": 1127,
+    "entry_density_alt_range_km": [
+      151.0916,
+      1538.259
+    ],
+    "descent_alt_sigma_rows": 36660,
+    "descent_alt_sigma_range_km": [
+      0.00115,
+      148.63061
+    ],
+    "descent_alt_sigma_at_top_m": 1749.7,
+    "crossings": {
+      "Macro": {
+        "crossing_linear_km": 350.0172957936444,
+        "crossing_log_km": 350.0116405490046,
+        "interp_diff_m": 5.655244639783632,
+        "rho_at_crossing_kg_m3": 6.838197620958192e-05,
+        "T_interp_K": 181.68071317163248,
+        "P_interp_Pa": 3.708995790607083,
+        "implied_M_g_mol": 27.850199992067317,
+        "Kn_inf_N2_VHS": 0.0003968867690780907,
+        "continuum_screen_pass": true
+      },
+      "Micro": {
+        "crossing_linear_km": 504.27239370414856,
+        "crossing_log_km": 504.2672272747176,
+        "interp_diff_m": 5.166429430944845,
+        "rho_at_crossing_kg_m3": 3.247805204844173e-06,
+        "T_interp_K": 163.75173410868206,
+        "P_interp_Pa": 0.15874540034538467,
+        "implied_M_g_mol": 27.855368997310055,
+        "Kn_inf_N2_VHS": 0.10869464018411382,
+        "continuum_screen_pass": false
+      }
+    }
+  },
+  "mars": {
+    "rows": 701,
+    "alt_range_above_ls_km": [
+      8.959,
+      140.855
+    ],
+    "landing_site_radius_km": 3389.72,
+    "crossings": {
+      "Macro": {
+        "crossing_above_landing_site_km": 56.651654457453155,
+        "planetocentric_radius_km": 3446.371654457453,
+        "pointwise_3sigma_bracket_km": [
+          56.4629855237499,
+          56.836206336627306
+        ],
+        "all_roots_km": {
+          "central": [
+            56.651654457453155
+          ],
+          "plus3sigma": [
+            56.836206336627306
+          ],
+          "minus3sigma": [
+            56.4629855237499
+          ]
+        },
+        "rho_at_crossing_kg_m3": 5.803204646873325e-05,
+        "T_interp_K": 144.40809615562063,
+        "M_interp_g_mol": 43.49,
+        "Kn_inf_CO2_VHS": 0.0003371125860115427,
+        "continuum_screen_pass": true
+      },
+      "Micro": {
+        "crossing_above_landing_site_km": 78.29633442675433,
+        "planetocentric_radius_km": 3468.016334426754,
+        "pointwise_3sigma_bracket_km": [
+          78.16441881422848,
+          78.4283885170375
+        ],
+        "all_roots_km": {
+          "central": [
+            78.29633442675433
+          ],
+          "plus3sigma": [
+            78.4283885170375
+          ],
+          "minus3sigma": [
+            78.16441881422848
+          ]
+        },
+        "rho_at_crossing_kg_m3": 2.883492762341026e-06,
+        "T_interp_K": 100.71692664108716,
+        "M_interp_g_mol": 43.49,
+        "Kn_inf_CO2_VHS": 0.07747693305403829,
+        "continuum_screen_pass": false
+      }
+    }
+  },
+  "venus": {
+    "day": {
+      "rows": 68,
+      "alt_range_km": [
+        70.5,
+        128.3
+      ],
+      "crossings": {
+        "Macro": {
+          "crossing_km": 102.61300614202254,
+          "all_roots_km": [
+            102.61300614202254
+          ],
+          "rho_at_crossing_kg_m3": 3.249595056592659e-05,
+          "T_interp_K": 185.6347546065169,
+          "P_interp_Pa": 1.1579815930936137,
+          "implied_M_g_mol": 43.313278976746886,
+          "Kn_inf_CO2_VHS": 0.0006679506755856891,
+          "continuum_screen_pass": true
+        },
+        "Micro": {
+          "crossing_km": 115.70173002140265,
+          "all_roots_km": [
+            115.70173002140265
+          ],
+          "rho_at_crossing_kg_m3": 1.6213494811729977e-06,
+          "T_interp_K": 181.8602095077391,
+          "P_interp_Pa": 0.05763425720214649,
+          "implied_M_g_mol": 42.53709319869012,
+          "Kn_inf_CO2_VHS": 0.17375855492953404,
+          "continuum_screen_pass": false
+        }
+      }
+    },
+    "night": {
+      "rows": 40,
+      "alt_range_km": [
+        71.5,
+        137.1
+      ],
+      "crossings": {
+        "Macro": {
+          "crossing_km": 103.2589980328261,
+          "all_roots_km": [
+            103.2589980328261
+          ],
+          "rho_at_crossing_kg_m3": 3.249254012932981e-05,
+          "T_interp_K": 165.0898449007208,
+          "P_interp_Pa": 1.0347852037870675,
+          "implied_M_g_mol": 43.10106469595935,
+          "Kn_inf_CO2_VHS": 0.0006320525257971823,
+          "continuum_screen_pass": true
+        },
+        "Micro": {
+          "crossing_km": 114.0952507655503,
+          "all_roots_km": [
+            114.0952507655503
+          ],
+          "rho_at_crossing_kg_m3": 1.621771898310921e-06,
+          "T_interp_K": 134.92201045832263,
+          "P_interp_Pa": 0.042534618363131674,
+          "implied_M_g_mol": 42.772459060615176,
+          "Kn_inf_CO2_VHS": 0.15363065176146337,
+          "continuum_screen_pass": false
+        }
+      }
+    },
+    "north": {
+      "rows": 47,
+      "alt_range_km": [
+        66.0,
+        119.2
+      ],
+      "crossings": {
+        "Macro": {
+          "crossing_km": 103.17670080896463,
+          "all_roots_km": [
+            103.17670080896463
+          ],
+          "rho_at_crossing_kg_m3": 3.249297456784861e-05,
+          "T_interp_K": 181.7103551960157,
+          "P_interp_Pa": 1.138617693838529,
+          "implied_M_g_mol": 43.11470358465121,
+          "Kn_inf_CO2_VHS": 0.0006588677910771477,
+          "continuum_screen_pass": true
+        },
+        "Micro": {
+          "crossing_km": 115.25002407724698,
+          "all_roots_km": [
+            115.25002407724698
+          ],
+          "rho_at_crossing_kg_m3": 1.6214682331605673e-06,
+          "T_interp_K": 151.79440966619882,
+          "P_interp_Pa": 0.047847743293699105,
+          "implied_M_g_mol": 42.76977325509378,
+          "Kn_inf_CO2_VHS": 0.1616353345029201,
+          "continuum_screen_pass": false
+        }
+      }
+    }
+  },
+  "pluto": {
+    "entry": {
+      "rows": 29,
+      "implied_local_surface_radius_km": 1187.4,
+      "z_range_km": [
+        1.0,
+        115.0
+      ],
+      "crossings": {
+        "Macro": {
+          "crossing_z_km": null,
+          "lowest_sampled_z_km": 1.0,
+          "rho_lowest_central_kg_m3": 0.00010451982267888428,
+          "rho_lowest_plus1sigma_kg_m3": 0.0001061293228189392,
+          "rho_required_at_lowest_kg_m3": 0.0001682935038707506
+        },
+        "Micro": {
+          "crossing_z_km": 77.80381386752092,
+          "crossing_radius_km": 1265.203813867521,
+          "pointwise_1sigma_z_km": [
+            71.3942199100754,
+            84.63507271332264
+          ],
+          "T_interp_K": 99.49868131401716,
+          "Kn_inf_N2_VHS": 0.03985538803962311,
+          "continuum_screen_pass": false
+        }
+      }
+    },
+    "exit": {
+      "rows": 26,
+      "implied_local_surface_radius_km": 1192.4,
+      "z_range_km": [
+        1.0,
+        110.0
+      ],
+      "crossings": {
+        "Macro": {
+          "crossing_z_km": null,
+          "lowest_sampled_z_km": 1.0,
+          "rho_lowest_central_kg_m3": 5.7853622086309315e-05,
+          "rho_lowest_plus1sigma_kg_m3": 5.925379417346691e-05,
+          "rho_required_at_lowest_kg_m3": 0.00016758840288252054
+        },
+        "Micro": {
+          "crossing_z_km": 72.80381386752092,
+          "crossing_radius_km": 1265.203813867521,
+          "pointwise_1sigma_z_km": [
+            66.3942199100754,
+            79.63507271332264
+          ],
+          "T_interp_K": 99.49868131401716,
+          "Kn_inf_N2_VHS": 0.03985538803962311,
+          "continuum_screen_pass": false
+        }
+      }
+    }
+  }
+}

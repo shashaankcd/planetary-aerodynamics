@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+title: "Planetary Aerodynamics: Boundary Screening, Dimensional Scaling Analysis, and NASA NACA 0012 Benchmark Suite"
+message: "If you use this software, verification dataset, or companion preprints, please cite this repository and the associated preprints."
+type: software
+authors:
+  - family-names: "CD"
+    given-names: "Shashaank"
+    affiliation: "M.Tech. Defence Technology, School of Mechanical Engineering, Manipal Institute of Technology (MIT), Manipal Academy of Higher Education (MAHE)"
+    country: IN
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+url: "https://github.com/YOUR-USERNAME/planetary-aerodynamics"
+repository-code: "https://github.com/YOUR-USERNAME/planetary-aerodynamics"
+keywords:
+  - planetary aerodynamics
+  - Karman line
+  - computational fluid dynamics
+  - Stanford SU2
+  - NACA 0012
+  - Buckingham Pi theorem
+  - rarefied gas dynamics
+  - real-gas effects
+  - Mars
+  - Venus
+  - Titan
+  - Pluto
+references:
+  - type: article
+    title: "Generalized Planetary Aerodynamic Influence Boundaries: Analytical Radial Equilibrium, Closure Error, and Continuum-Validity Screening"
+    authors:
+      - family-names: "CD"
+        given-names: "Shashaank"
+    journal: "Zenodo Preprint (December 2026)"
+    year: 2026
+  - type: article
+    title: "Cross-Planetary Aerodynamic Similarity of the NACA 0012 Airfoil: Dimensional Scaling Analysis, Numerical V&V Protocol, and 10-Degree Benchmark Verification"
+    authors:
+      - family-names: "CD"
+        given-names: "Shashaank"
+    journal: "Zenodo Preprint (December 2026)"
+    year: 2026

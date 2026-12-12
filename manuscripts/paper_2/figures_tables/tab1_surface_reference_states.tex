@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{EOS-consistent planetary surface reference states and aerodynamic flow regimes evaluated at $V_\infty = 10\,\mathrm{m/s}$ and $c = 1.0\,\mathrm{m}$. Ideal-gas densities follow $P_0/(R_{\mathrm{spec}}T_0)$; real-gas densities incorporate Peng--Robinson compressibility $Z_0 = P_0/(\rho_0 R_{\mathrm{spec}}T_0)$.}
+\label{tab:p2_surface_states}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrl}
+\toprule
+Body & $T_0$ (K) & $P_0$ (Pa) & $\rho_0^{\mathrm{ideal}}$ ($\mathrm{kg/m^3}$) & $\rho_0^{\mathrm{real}}$ ($\mathrm{kg/m^3}$) & $M_\infty$ & $Re$ & $Kn_\infty$ & Dominant Regime \\
+\midrule
+Earth & 288.15 & $1.013\times 10^5$ & 1.225 & 1.225 & 0.029 & $6.85\times 10^5$ & $5.3\times 10^{-8}$ & Continuum turbulent \\
+Mars & 214.00 & $6.360\times 10^2$ & $1.549\times 10^{-2}$ & $1.549\times 10^{-2}$ & 0.043 & $1.44\times 10^4$ & $3.0\times 10^{-6}$ & Low-$Re$ transitional \\
+Venus & 735.30 & $9.200\times 10^6$ & 65.39 & 64.85$^{\dagger}$ & 0.024 & $2.07\times 10^7$ & $1.2\times 10^{-9}$ & High-$Re$ supercritical real gas \\
+Titan ($\mathrm{N_2}$) & 93.65 & $1.467\times 10^5$ & 5.278 & 5.479$^{\ddagger}$ & 0.051 & $8.66\times 10^6$ & $8.5\times 10^{-9}$ & High-$Re$ cryogenic real gas \\
+Pluto & 42.00 & $1.050$ & $8.423\times 10^{-5}$ & $8.423\times 10^{-5}$ & 0.076 & $3.29\times 10^2$ & $4.56\times 10^{-4}$ & Ultra-low-$Re$ laminar \\
+Mercury & 440.00 & $6.10\times 10^{-10}$ & $4.00\times 10^{-15}$ & $4.00\times 10^{-15}$ & 0.020 & $2.83\times 10^{-9}$ & $2.7\times 10^7$ & Collisionless exosphere \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}\raggedright\footnotesize Mean molar masses $M_0 = 28.964, 43.34, 43.45, 28.013, 28.013$, and $23.99\,\mathrm{g/mol}$ (Earth, Mars, Venus, Titan $\mathrm{N_2}$, Pluto $\mathrm{N_2}$, and dayside Mercury exosphere); $M_\infty = V_\infty/\sqrt{\gamma_{0} R_{\mathrm{spec}} T_0}$ (real-gas $M_\infty = 0.024$ on Venus and $0.052$ on Titan). $^{\dagger}$Venus $\mathrm{CO_2}$ surface Peng--Robinson $Z_0 = 1.0083$; $^{\ddagger}$Titan pure-$\mathrm{N_2}$ surface $Z_0 = 0.9633$.
+\end{table}

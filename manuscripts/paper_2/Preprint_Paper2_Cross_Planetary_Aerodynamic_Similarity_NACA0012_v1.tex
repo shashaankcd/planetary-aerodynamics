@@ -1,0 +1,209 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage[section]{placeins}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0, 70, 155}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,breaklinks=true]{hyperref}
+\usepackage{cleveref}
+\emergencystretch=1.2em
+\Urlmuskip=0mu plus 2mu\relax
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_\do\:\do\.\do\/}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\input{figures_tables/macros_10deg_results.tex}
+
+\title{\textbf{Cross-Planetary Aerodynamic Similarity of the NACA 0012 Airfoil: \\ Dimensional Scaling Analysis, Numerical V\&V Protocol, and $10^\circ$ Benchmark Verification}}
+
+\author{\textbf{Shashaank CD} \\
+\small M.Tech.\ Defence Technology, School of Mechanical Engineering, \\
+\small Manipal Institute of Technology (MIT), Manipal Academy of Higher Education (MAHE), \\
+\small Manipal, Karnataka 576104, India}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Matching freestream Mach and Reynolds numbers ($M_\infty, Re$) alone does not ensure aerodynamic similarity across planetary atmospheres when specific-heat ratio $\gamma$, dimensionless Sutherland constant $\widetilde{S}_\mu$, Prandtl number $Pr$, compressibility factor $Z_\infty$, freestream Knudsen number $Kn_\infty$, wall thermal conditions, or freestream disturbance levels change. We derive and check the governing Buckingham-$\pi$ scaling relations across terrestrial and non-terrestrial conditions, quantifying the exact nonlinear isentropic $\gamma$ pressure-gradient shift ($+4.54\%$ from Earth to Mars and $+9.56\%$ to Venus in $|dC_p/dM|$ at $M_\infty=0.50, M=0.80$), dimensionless Sutherland viscosity scaling $\widetilde{S}_\mu$, Peng--Robinson real-gas compressibility ($Z_\infty = 1.0083$ for Venus surface $\mathrm{CO_2}$; $Z_\infty = 0.9633$ for Titan surface $\mathrm{N_2}$), and physical reference chord scaling $c_{\mathrm{phys}}(h)$, together with equation-of-state-consistent surface reference states for Earth, Mars, Venus, Titan, Pluto, and Mercury. Using a structured solver setup for Stanford SU2, we run official SU2~v8.6.0 \texttt{ROE}/\texttt{SA-ft2} simulations of the $10^\circ$ NACA~0012 benchmark ($M_\infty = 0.15, Re = 6\times 10^6$) across three nested NASA Family-I C-grids ($14{,}336$, $57{,}344$, and $229{,}376$ cells), driving density residuals down to $\log_{10}\mathrm{rms}[\rho] = \LFourRhoRes$ on the wall-resolved $229{,}376$-cell grid ($\max y^+ = \LFourYPlusMax$, final-$300$-iteration drag span $\LFourCDSpan\%$). Code-to-code comparison against NASA CFL3D ($+\LFourCDDiffPct\%$ drag offset on $229{,}376$ cells) is separated explicitly from experimental comparison against NASA TM-4074 free- and grit-tripped wind-tunnel data, and five quantitative acceptance gates are defined for future multi-grid GCI and cross-planetary HPC campaigns.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Planetary Aerodynamics; Buckingham $\pi$ Theorem; NACA 0012; Real-Gas Similarity; Verification and Validation (V\&V); Stanford SU2
+
+% ==============================================================================
+\section{Introduction and Buckingham \texorpdfstring{$\pi$}{Pi} Similarity Framework}
+\label{sec:intro}
+% ==============================================================================
+Planetary aerial vehicles encounter very different thermodynamic and gas-kinetic conditions across the Solar System, from low-Reynolds-number compressible $\mathrm{CO_2}$ flows on Mars~\cite{anyoji2015} to cryogenic dense-$\mathrm{N_2}$ rotorcraft flight on Titan~\cite{cornelius2024} and high-density supercritical $\mathrm{CO_2}$ flight concepts on Venus~\cite{terze2022}. In standard subsonic terrestrial aerodynamics ($\gamma = 1.400, Pr \approx 0.72, Z_\infty \approx 1, Kn_\infty \ll 0.01$), force and moment coefficients on smooth, geometrically similar airfoils at angle of attack $\alpha$ are normally correlated with $(M_\infty, Re)$ alone.
+
+At matched $(M_\infty, Re)$, aerodynamic coefficients can still differ between planetary atmospheres because additional dimensionless groups enter the compressible, non-ideal, transitional, and rarefied governing equations:
+\begin{equation}
+C_L, C_D, C_M = f\!\left(M_\infty,\, Re,\, \alpha,\, \gamma,\, \widetilde{S}_\mu,\, Pr,\, Z_\infty,\, Kn_\infty,\, \frac{T_w}{T_\infty},\, Tu_\infty,\, \frac{k_s}{c},\, \ldots\right),
+\label{eq:buckingham_full}
+\end{equation}
+where $\gamma \equiv c_p/c_v$ is the specific-heat ratio, $\widetilde{S}_\mu \equiv S_\mu / T_\infty$ is the dimensionless Sutherland viscosity constant, $Z_\infty \equiv P_\infty / (\rho_\infty R_{\mathrm{spec}} T_\infty)$ is the freestream compressibility factor (accompanied by reduced temperature $T_r$, reduced pressure $P_r$, and acentric factor $\omega_{\mathrm{ac}}$ in a real-gas equation of state), $Kn_\infty = \lambda_{\mathrm{VHS}}/c$ is the Variable Hard Sphere freestream Knudsen number~\cite{bird1994}, and $(T_w/T_\infty, Tu_\infty, k_s/c)$ describe wall thermal state (fixed wall temperature ratio versus adiabatic recovery), freestream turbulence intensity, and dimensionless surface roughness~\cite{langtry2009}.
+
+In the sections below, Section~\ref{sec:analytical} sets out the analytical thermodynamic and transport scaling relations behind Eq.~\eqref{eq:buckingham_full}. Section~\ref{sec:surface_states} compiles equation-of-state-consistent planetary surface reference states and flow regimes. Section~\ref{sec:solver_conditioning} summarizes solver conditioning, real-gas coupling, mesh orientation, and shock-attachment requirements for Stanford SU2~\cite{economon2016}. Section~\ref{sec:nasa_10deg} presents verified $10^\circ$ NASA NACA~0012 runs across nested Family-I grids while keeping code-to-code verification separate from experimental validation, and Section~\ref{sec:remediation} defines five quantitative acceptance gates for future cluster or cloud campaigns.
+
+% ==============================================================================
+\section{Analytical Non-Similarity Mechanisms}
+\label{sec:analytical}
+% ==============================================================================
+
+\subsection{Isentropic Pressure Expansion and Specific-Heat Ratio (\texorpdfstring{$\gamma$}{gamma})}
+In linearized subsonic potential theory, both the Prandtl--Glauert rule, $C_p = C_{p,0}/\sqrt{1 - M_\infty^2}$, and the von K\'arm\'an--Tsien correction depend only on $(M_\infty, C_{p,0})$ and contain no $\gamma$ dependence. Explicit $\gamma$ effects appear through nonlinear isentropic pressure and Mach coupling:
+\begin{equation}
+\frac{P}{P_\infty} = \left[ \frac{1 + \frac{\gamma - 1}{2} M_\infty^2}{1 + \frac{\gamma - 1}{2} M^2} \right]^{\frac{\gamma}{\gamma - 1}}.
+\label{eq:isentropic_p}
+\end{equation}
+Taking the logarithmic derivative of Eq.~\eqref{eq:isentropic_p} with respect to local Mach number $M$ gives the exact spatial gradient expressions:
+\begin{equation}
+\frac{1}{P}\frac{d P}{d x} = -\frac{\gamma M}{1 + \frac{\gamma - 1}{2} M^2}\,\frac{d M}{d x}, \qquad
+\frac{d C_p}{d x} = -\frac{2 M}{M_\infty^2\!\left(1 + \frac{\gamma - 1}{2} M^2\right)}\frac{P}{P_\infty}\frac{d M}{d x},
+\label{eq:exact_gamma_deriv}
+\end{equation}
+where $C_p \equiv (P - P_\infty)/(\frac{1}{2}\gamma P_\infty M_\infty^2)$. Equation~\eqref{eq:exact_gamma_deriv} shows that $(1/P)|dP/dM|$ increases with $\gamma$, whereas normalizing by dynamic pressure $\frac{1}{2}\gamma P_\infty M_\infty^2$ raises $|dC_p/dM|$ by $+4.54\%$ from $\gamma = 1.400$ (Earth) to $1.294$ (Mars) and by $+9.56\%$ to $1.186$ (Venus) at $(M_\infty = 0.50, M = 0.80)$, reaching $+15.06\%$ at $M = 1.00$. In line with this modest sensitivity, low-Reynolds-number wind-tunnel measurements by Anyoji et al.~\cite{anyoji2015} on a flat plate and a symmetric NACA~0012-34 airfoil ($Re = 0.43\times 10^4\text{--}4.1\times 10^4, M = 0.1\text{--}0.6$) found that changing $\gamma$ between air and $\mathrm{CO_2}$ had a minor impact compared with $Re$ and $M_\infty$.
+
+\subsection{Dimensionless Sutherland Ratio (\texorpdfstring{$\widetilde{S}_\mu$}{S\_mu\_tilde}), Real-Gas EOS, and Chord Scaling}
+Normalized by freestream static temperature $T_\infty$, Sutherland's viscosity law~\cite{sutherland1893} reduces to a one-parameter dimensionless form:
+\begin{equation}
+\frac{\mu(T)}{\mu(T_\infty)} = \left( \frac{T}{T_\infty} \right)^{3/2} \frac{1 + \widetilde{S}_\mu}{\frac{T}{T_\infty} + \widetilde{S}_\mu}, \qquad \widetilde{S}_\mu \equiv \frac{S_\mu}{T_\infty},
+\label{eq:sutherland_nondim}
+\end{equation}
+which spans $\widetilde{S}_\mu = 0.302$ on Venus ($735.3\,\mathrm{K}$), $0.383$ on Earth ($288.15\,\mathrm{K}$), $1.037$ on Mars ($214.0\,\mathrm{K}$), $1.143$ on Titan ($93.65\,\mathrm{K}$), and $2.548$ on Pluto ($42.0\,\mathrm{K}$) (Fig.~\ref{fig:p2_thermo}b).
+
+For dense $\mathrm{CO_2}$ at Venus surface conditions ($9.20\,\mathrm{MPa}, 735.3\,\mathrm{K}$~\cite{haus2016}) and cryogenic $\mathrm{N_2}$ at Titan surface conditions ($146.7\,\mathrm{kPa}, 93.65\,\mathrm{K}$), solving the cubic Peng--Robinson equation of state~\cite{peng1976},
+\begin{equation}
+P = \frac{R_{\mathrm{spec}} T}{v - b} - \frac{a(T)}{v^2 + 2 b v - b^2}, \qquad a_s^2 = -v^2 \frac{c_p}{c_v}\left(\frac{\partial P}{\partial v}\right)_T,
+\label{eq:peng_robinson_v02}
+\end{equation}
+gives $Z_\infty = 1.0083$ on Venus ($a_s = 419.6\,\mathrm{m/s}$ vs.\ ideal $409.8\,\mathrm{m/s}$) and $Z_\infty = 0.9633$ for pure $\mathrm{N_2}$ on Titan ($a_s = 193.0\,\mathrm{m/s}$ vs.\ ideal $197.2\,\mathrm{m/s}$; Fig.~\ref{fig:p2_thermo}a). Matching $(M_\infty, Re)$ simultaneously across atmospheres fixes the physical reference chord $c_{\mathrm{phys}}$ through $\rho_\infty = P_\infty/(Z_\infty R_{\mathrm{spec}} T_\infty)$ and $Z_{\mathrm{eff}} \equiv a_\infty^2/(\gamma_{\mathrm{id}} R_{\mathrm{spec}} T_\infty)$:
+\begin{equation}
+c_{\mathrm{phys}} = \frac{Re\,\mu(T_\infty)\,Z_\infty R_{\mathrm{spec}} T_\infty}{P_\infty M_\infty a_\infty} = \frac{Re\,\mu(T_\infty)}{P_\infty M_\infty}\frac{Z_\infty}{\sqrt{Z_{\mathrm{eff}}}}\sqrt{\frac{R_{\mathrm{spec}} T_\infty}{\gamma_{\mathrm{id}}}},
+\label{eq:chord_master_v02}
+\end{equation}
+where the real-gas factor $Z_\infty/\sqrt{Z_{\mathrm{eff}}}$ equals $0.985$ on Venus and $0.984$ on Titan at the surface. Figure~\ref{fig:p2_thermo}c plots Eq.~\eqref{eq:chord_master_v02} across verified Earth (\texttt{NRLMSIS~2.0}), Mars (Pathfinder EDL), and Titan (HASI~V1.1 descent) profiles.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_tables/fig1_thermo_transport_scaling.pdf}
+\caption{Thermodynamic and transport scaling relations: (a) Peng--Robinson compressibility isotherms $Z(P,T)$ marking Venus ($92\,\mathrm{bar}, Z=1.008$) and Titan pure $\mathrm{N_2}$ ($1.467\,\mathrm{bar}, Z=0.963$) surface states; (b) Sutherland viscosity ratio $\mu(T)/\mu(T_\infty)$ across planetary $\widetilde{S}_\mu$; (c) physical chord $c_{\mathrm{phys}}(h)$ required to hold $(M_\infty=0.20, Re=2.3\times 10^4)$ across primary and reference atmospheric profiles.}
+\label{fig:p2_thermo}
+\end{figure}
+
+% ==============================================================================
+\section{Planetary Surface Reference States and Flow Regimes}
+\label{sec:surface_states}
+% ==============================================================================
+Cross-planetary aerodynamic comparisons require mutually consistent freestream pressure, temperature, density, and transport properties. At any surface reference state $(P_0, T_0)$ with specific gas constant $R_{\mathrm{spec}} = R_u / M_0$, ideal-gas and real-gas densities follow $\rho_0^{\mathrm{ideal}} = P_0 / (R_{\mathrm{spec}} T_0)$ and $\rho_0^{\mathrm{real}} = P_0 / (Z_0 R_{\mathrm{spec}} T_0)$. Evaluating these reference conditions at a common low-speed flight point ($V_\infty = 10\,\mathrm{m/s}, c = 1.0\,\mathrm{m}$) covers nearly sixteen orders of magnitude in chord Reynolds number (Table~\ref{tab:p2_surface_states}): from high-$Re$ supercritical $\mathrm{CO_2}$ on Venus ($Re = 2.07\times 10^7$) and cryogenic dense $\mathrm{N_2}$ on Titan ($Re = 8.66\times 10^6$), through terrestrial ($Re = 6.85\times 10^5$) and Martian ($Re = 1.44\times 10^4$) conditions, down to ultra-low-$Re$ laminar continuum flow on Pluto ($\rho_0 = 8.423\times 10^{-5}\,\mathrm{kg/m^3}, Re = 329.26, Kn_\infty = 4.56\times 10^{-4}$ at $P_0 = 1.05\,\mathrm{Pa}, T_0 = 42.0\,\mathrm{K}$) and Mercury's collisionless surface exosphere ($Kn_\infty \sim 2.7\times 10^7$). Checking $\rho_0$ and $Z_0$ first ensures that laminar, transitional, and real-gas regimes are classified properly before setting up CFD runs.
+
+\input{figures_tables/tab1_surface_reference_states.tex}
+
+% ==============================================================================
+\section{Numerical Setup and Solver Conditioning Requirements for Cross-Planetary SU2 Workflows}
+\label{sec:solver_conditioning}
+% ==============================================================================
+Running compressible RANS cases in Stanford SU2~\cite{economon2016} across the $(M_\infty, Re, \gamma, Z_\infty)$ conditions in Table~\ref{tab:p2_surface_states} requires care in four areas:
+
+\begin{enumerate}
+    \item \textbf{Real-Gas EOS and Transport Coupling:} When selecting a non-ideal fluid model such as Peng--Robinson (\texttt{PR\_GAS}) for Venusian $\mathrm{CO_2}$ or cryogenic Titan $\mathrm{N_2}$, companion viscosity (\texttt{VISCOSITY\_MODEL}) and thermal-conductivity (\texttt{CONDUCTIVITY\_MODEL}) laws must be specified explicitly along with consistent characteristic farfield boundary conditions (\texttt{MARKER\_FAR}). Leaving uncoupled or default transport settings paired with non-ideal thermodynamics can destabilize viscous boundary layers and lead to solver divergence.
+    \item \textbf{Convective Discretization and Iterative Stability at High Lift ($\alpha = 10^\circ$):} At low subsonic Mach numbers ($M_\infty \le 0.15$) and high angles of attack, low-dissipation upwind schemes such as \texttt{L2ROE} paired with slope limiters tend to hang in nonlinear limit cycles. Cold-starting second-order \texttt{ROE}~\cite{roe1981} ($\kappa = 1/2$ U-MUSCL reconstruction without slope limiters, entropy fix $0.001$) together with standard Spalart--Allmaras turbulence~\cite{spalart1992} (\texttt{SA} with \texttt{WITHFT2}, $\tilde{\nu}_\infty/\nu_\infty = 3.0$) and implicit \texttt{FGMRES}/\texttt{ILU} adaptive local time-stepping keeps residual decay monotonic without limiter stalling.
+    \item \textbf{Mesh Topology, Orientation, and Geometry Fidelity:} Converting structured PLOT3D C-grids into unstructured SU2 format requires exact zero-gap wake-seam merging ($0.0$ gap) and consistent outward boundary-edge orientation on both \texttt{airfoil} and \texttt{farfield} markers so flux and viscous boundary integrals stay well-posed. For low-Reynolds-number experimental checks, simulations must also match the tested geometry (for instance, NACA~0012-34 rather than standard NACA~0012 when comparing with Anyoji et al.~\cite{anyoji2015}) and write surface $C_p(x/c)$ and $C_f(x/c)$ profiles to \texttt{surface\_flow.csv} so laminar separation bubbles can be inspected directly.
+    \item \textbf{Transonic Shock-Detachment Limit:} In supersonic crossover comparisons between NACA~0012 and symmetric double-wedge diamond airfoils at $\alpha = 4^\circ$, exact oblique-shock theory gives leading-edge shock attachment limits of $M_{\mathrm{attach}} = 1.332\text{--}1.369$ for $t/c = 0.08$ and $1.403\text{--}1.452$ for $t/c = 0.12$ across Venus ($\gamma = 1.186$) through Earth ($\gamma = 1.400$). Below $M_{\mathrm{attach}}$, the bow shock is detached and linear supersonic Ackeret theory does not apply, so full nonlinear CFD sweeps are required.
+\end{enumerate}
+
+% ==============================================================================
+\section{Resolution of the \texorpdfstring{$10^\circ$}{10-Degree} NACA 0012 Benchmark}
+\label{sec:nasa_10deg}
+% ==============================================================================
+To establish a reproducible subsonic high-lift baseline ($M_\infty = 0.15, Re = 6\times 10^6, T_\infty = 300\,\mathrm{K}, \alpha = 10^\circ$), we obtained the NASA Turbulence Modeling Resource (TMR) Family-I C-grids ($500c$ farfield radius, sharp trailing-edge scaling)~\cite{rumsey_tmr} and ran isolated simulations using the SHA-256-verified official SU2~v8.6.0 Windows OpenMP executable. Applying the setup from Section~\ref{sec:solver_conditioning} (natively oriented C-grids with $0.0$ wake-seam gap, cold-started second-order \texttt{ROE}~\cite{roe1981} with $\kappa = 1/2$ MUSCL, no slope limiter, entropy fix $0.001$, standard \texttt{SA}~\cite{spalart1992} with \texttt{WITHFT2} and $\tilde{\nu}_\infty/\nu_\infty = 3.0$, adiabatic wall, no farfield point-vortex correction, and \texttt{FGMRES}/\texttt{ILU} adaptive local time-stepping) produced smooth, monotonic convergence on three nested Family-I grids: Level~6 ($225\times 65$, $14{,}336$ cells), Level~5 ($449\times 129$, $57{,}344$ cells), and Level~4 ($897\times 257$, $229{,}376$ cells).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_tables/fig2_nasa_10deg_verification.pdf}
+\caption{Isolated $10^\circ$ NACA~0012 verification and experimental comparison ($M_\infty = 0.15, Re = 6\times 10^6$): (a) cumulative density-residual histories across nested NASA Family-I C-grids L6--L4, comparing an intermediate stop at $1{,}700$ iterations with deep convergence at $3{,}700$ iterations; (b) L4 surface $-C_p(x/c)$ against NASA TMR CFL3D (no-PV) with inset upper-surface $y^+(x/c)$ across L6--L4; (c) drag $C_D$ versus $h = N^{-1/2}$ comparing SU2~v8.6.0 against NASA CFL3D (no-PV and with-PV) and primary NASA TM-4074 free- and grit-tripped wind-tunnel data~\cite{ladson1988}.}
+\label{fig:p2_10deg}
+\end{figure}
+
+\input{figures_tables/tab2_nasa_10deg_verification.tex}
+
+\subsection{Iterative Stability, Near-Wall Resolution, and NASA CFL3D Code Comparison}
+Figure~\ref{fig:p2_10deg} and Table~\ref{tab:p2_10deg_verification} summarize the three completed grid levels:
+\begin{enumerate}
+    \item \textbf{Iterative Convergence Eliminates Stopping-Window Drift:} On Level~6, cold-start execution reached $\log_{10}\mathrm{rms}[\rho] = \LSixRhoRes$ in $\LSixIters$ iterations ($C_L = \LSixCL, C_D = \LSixCD$). On Level~5, continuing to $\LFiveIters$ cumulative iterations drove density and energy log residuals to $\LFiveRhoRes$ and $\LFiveRhoERes$ ($C_L = \LFiveCL, C_D = \LFiveCD$, final-$300$-iteration drag span $\LFiveCDSpan\%$). Checking intermediate stopping on the $229{,}376$-cell Level~4 grid shows why stopping before $-10$ is premature: at $1{,}700$ iterations ($\log_{10}\mathrm{rms}[\rho] = -9.93$), circulation is still slowly settling across the $500c$ domain ($C_L = 1.10305, C_D = 0.012714$, $20\%$-window drag span $4.72\%$). Running Level~4 out to $\LFourIters$ cumulative iterations dropped $\log_{10}\mathrm{rms}[\rho]$ to $\LFourRhoRes$ ($\log_{10}\mathrm{rms}[\rho E] = \LFourRhoERes$), settling at $C_L = \LFourCL$ and $C_D = \LFourCD$ with final-$300$-iteration lift and drag spans of $\LFourCLSpan\%$ and $\LFourCDSpan\%$ (final-$20\%$ cumulative drag span $\LFourCDSpanTwenty\%$, well below the $0.5\%$ stability gate). On all three grids, iterative error is more than three orders of magnitude smaller than inter-grid changes.
+    \item \textbf{Near-Wall Resolution and Why Formal Three-Grid GCI Is Withheld:} Checking $\max y^+$ across all airfoil nodes shows that Level~6 ($\max y^+ = \LSixYPlusMax$, $47/128$ nodes $>1$) and Level~5 ($\max y^+ = 1.88$, $51/256$ nodes $>1$) exceed the $y^+ \le 1$ viscous-sublayer criterion, whereas Level~4 satisfies $y^+ \le \LFourYPlusMax < 1$ everywhere ($0/512$ nodes $>1$; Fig.~\ref{fig:p2_10deg}b inset). Drag falls monotonically from L6 to L4 ($\LSixCD \to \LFiveCD \to \LFourCD$, refinement ratio $R_{C_D} = \RCDRatio$), yet only one grid (L4) is wall-resolved ($y^+ \le 1$). In addition, NASA TMR results show that Family-I C-grids exhibit a slight non-monotonic $C_L$ overshoot near medium-fine meshes due to trailing-edge clustering ($1.08357 \to 1.09061 \to 1.09112 \to 1.08906$ from L6 to L1 in CFL3D). A single wall-resolved grid therefore does not prove asymptotic grid independence, and we withhold a formal Celik GCI band~\cite{celik2008} until wall-resolved Level~3 ($917{,}504$ cells) and Level~2 ($3{,}670{,}016$ cells) runs are completed.
+    \item \textbf{Code-to-Code Comparison Against NASA CFL3D:} Compared with NASA TMR's published CFL3D Family-I \emph{no-point-vortex} SA data (which also use first-order turbulence advection and omit a farfield point vortex~\cite{rumsey_tmr}), SU2~v8.6.0 differs on matched $229{,}376$-cell Level~4 by $+\LFourCLDiffPct\%$ in lift ($\LFourCL$ vs.\ $1.09112$) and $+\LFourCDDiffPct\%$ ($+\LFourCDDiffCounts$ drag counts, $\LFourCD$ vs.\ $0.01237$) in drag, down from $+\LFiveCDDiffPct\%$ on Level~5. Over $0.05 \le x/c \le 0.95$, point-sampled surface pressure differences against the finest Family-II CFL3D no-PV profile have RMS values of $\LFourCpUpperRMS$ (upper) and $\LFourCpLowerRMS$ (lower). Comparing CFL3D with and without a farfield point vortex (Fig.~\ref{fig:p2_10deg}c) shows that omitting the point vortex on a $500c$ domain adds $+0.49$ drag counts on L4 ($0.01237$ vs.\ $0.01232$). The remaining SU2--CFL3D offset reflects node-centered finite-volume versus cell-centered structured discretizations, U-MUSCL gradient reconstruction, and \texttt{WITHFT2} versus standard \texttt{SA} implementation details. Close agreement between two RANS codes represents code-to-code verification, not physical validation.
+\end{enumerate}
+
+\subsection{Separate Assessment Against Primary Wind-Tunnel Experiments}
+Reviewing NASA TM-4074~\cite{ladson1988} ($0.6010\,\mathrm{m}$ chord in the Langley Low-Turbulence Pressure Tunnel, which had elevated unmeasured freestream turbulence prior to screen refurbishment) illustrates why experimental comparisons depend heavily on boundary-layer transition (Table~\ref{tab:p2_10deg_verification}, Fig.~\ref{fig:p2_10deg}c). At $M_\infty = 0.15, Re \approx 6\times 10^6$ interpolated to $\alpha = 10.00^\circ$, free-transition drag (Table~I) is $C_D = 0.01027$ because a large portion of the lower surface remains laminar. Tripping transition at $x/c = 0.05$ raises drag to $0.01149$ (No.~180 grit, Table~XIII), $0.01166$ (No.~120 grit, Table~XI), $0.01191$ (No.~80-W grit, Table~IX, used by NASA TMR for fully turbulent RANS checks), and about $0.0190$ (over-tripped No.~60-W grit, Table~VII). Fully turbulent 2D RANS results (SU2 L4 $C_D = \LFourCD$; CFL3D L1 $C_D = 0.01221\text{--}0.01226$) lie slightly above the No.~80-W tripped dataset ($+4.9\%$ for SU2 L4, $+2.9\%$ for CFL3D L1), as expected when turbulent skin friction starts at the stagnation point ($x/c = 0$) instead of $x/c = 0.05$. Meanwhile, 2D RANS lift ($\LFourCL$) sits about $2.6\text{--}3.6\%$ above the tunnel measurements ($1.059\text{--}1.069$), consistent with sidewall boundary-layer effects discussed by Ladson~\cite{ladson1988} and McCroskey~\cite{mccroskey1987} and unmeasured surface-pressure and transition details~\cite{ladson1987a, ladson1987b}. Thus, even this converged $10^\circ$ benchmark serves as a qualified turbulent force and pressure check rather than free-transition or planetary low-$Re$ validation.
+
+% ==============================================================================
+\section{Limitations, Acceptance Gates, and Future Computational Work}
+\label{sec:remediation}
+% ==============================================================================
+Solving three nested wall-resolved grids through Level~3 ($917{,}504$ cells) and Level~2 ($3{,}670{,}016$ cells) for formal Celik GCI, along with full cross-planetary transition (\texttt{SST-LM}), real-gas (\texttt{PR\_GAS}), low-Reynolds ($Re = 329$), and supersonic crossover sweeps, exceeds current single-workstation resources. This study therefore limits reported CFD numbers to the verified $10^\circ$ L6--L4 sequence above and sets five sequential acceptance gates for future cluster or cloud runs:
+\begin{enumerate}
+    \item \textbf{Gate 1 (Primary Atmospheric and EOS Lock):} Lock Earth, Mars, Venus, Titan, and Pluto gas compositions, EOS-consistent densities ($8.423\times 10^{-5}\,\mathrm{kg/m^3}$ on Pluto), compressibility factors, and dense-gas transport laws to primary PDS, VIRA, and HASI records with SHA-256 checksums.
+    \item \textbf{Gate 2 (Wall-Resolved Multi-Grid Convergence):} Run each planetary anchor case on at least three nested meshes that \emph{all} satisfy $y^+ \le 1$, driving $\log_{10}\mathrm{rms}[\rho] \le -10$ and final-$20\%$ force spans below $0.1\%$ so iterative error stays negligible relative to monotonic ($0 < R < 1$) grid differences before computing Celik GCI~\cite{celik2008}.
+    \item \textbf{Gate 3 (Geometry- and Transition-Matched Validation):} Validate compressible low-$Re$ transition modeling (\texttt{SST-LM} with $Tu_\infty$ sensitivity) on exact NACA~0012-34 and flat-plate geometries against Anyoji et al.~\cite{anyoji2015} air/$\mathrm{CO_2}$ wind-tunnel measurements and Jones and Sandham~\cite{jones2008} DNS, alongside tripped and untripped NACA~0012 checks~\cite{ladson1987a, ladson1987b, ladson1988}.
+    \item \textbf{Gate 4 (Controlled Single-$\pi$-Group Isolation):} Run matched $(M_\infty, Re)$ pairs on identical meshes with consistent farfield boundary conditions (\texttt{MARKER\_FAR}) and convective schemes (\texttt{ROE} or low-Mach preconditioning), changing one dimensionless parameter at a time and extracting $C_p(x/c)$ and $C_f(x/c)$ directly from converged \texttt{surface\_flow.csv} files.
+    \item \textbf{Gate 5 (Transonic-to-Supersonic Crossover Sweeps):} Compute NACA~0012 and sharp double-wedge polars on wall-resolved grids over $M_\infty \in [0.6, 5.0]$ directly in CFD rather than using linear Ackeret approximations below $M_{\mathrm{attach}}$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ==============================================================================
+\FloatBarrier
+Dimensional analysis confirms that matching $(M_\infty, Re)$ alone is not sufficient for cross-planetary aerodynamic similarity whenever $\gamma, \widetilde{S}_\mu, Pr, Z_\infty, Kn_\infty$, wall thermal conditions, or transition disturbances vary. The exact isentropic derivatives, Peng--Robinson compressibility states ($Z_\infty = 1.0083$ on Venus; $0.9633$ on Titan), EOS-consistent planetary reference table, and SU2 solver guidelines provide a clean starting point for planetary CFD studies. Executing the SHA-256-verified official SU2~v8.6.0 solver on natively oriented NASA Family-I C-grids achieves deep convergence on the $10^\circ$ NACA~0012 benchmark ($\log_{10}\mathrm{rms}[\rho] = \LFourRhoRes$, $\max y^+ = \LFourYPlusMax$, drag within $\LFourCDDiffPct\%$ of matched no-point-vortex CFL3D on $229{,}376$ cells), establishing a reproducible baseline for future multi-grid GCI and cross-planetary HPC work under the five acceptance gates.
+
+\FloatBarrier
+\section*{Declaration of Competing Interest}
+The author declares that there are no competing financial interests that could have appeared to influence the work reported in this paper.
+
+\section*{Data Availability}
+Standalone verification scripts, SHA-256 checksum manifests, NASA TMR PLOT3D-to-SU2 conversion code, official SU2~v8.6.0 configurations, convergence histories, and surface outputs are available in the companion GitHub code repository and Zenodo verification dataset accompanying this paper. NASA TMR reference grids and CFL3D benchmarks were retrieved from \url{https://tmbwg.github.io/turbmodels/}. Simulations used the unmodified official SU2~v8.6.0 Windows OpenMP release (\texttt{SU2\_v8.6.0\_win64-omp.zip}, SHA-256 \texttt{4bc28b656d...\allowbreak bac26508c}; executable SHA-256 documented in the repository provenance manifest), available at \url{https://github.com/su2code/SU2/releases/tag/v8.6.0}.
+
+\FloatBarrier
+\begin{thebibliography}{99}
+\bibitem{anyoji2015} Anyoji, M., Numata, D., Nagai, H., and Asai, K., 2015. Effects of Mach number and specific heat ratio on low-Reynolds-number airfoil flows. \textit{AIAA Journal}, 53(6), 1640--1654. \url{https://doi.org/10.2514/1.J053468}
+\bibitem{cornelius2024} Cornelius, J., and Schmitz, S., 2024. Dragonfly rotor optimization using machine learning applied to an OVERFLOW generated airfoil database. NASA Technical Memorandum / NTRS 20240005120. \url{https://ntrs.nasa.gov/citations/20240005120}
+\bibitem{terze2022} Terze, Z., Vrdoljak, M., and Zlatar, D., 2022. Optimized flapping flight in Venus surface atmospheric conditions. \textit{Acta Astronautica}, 194, 1--10. \url{https://doi.org/10.1016/j.actaastro.2022.01.031}
+\bibitem{bird1994} Bird, G. A., 1994. \textit{Molecular Gas Dynamics and the Direct Simulation of Gas Flows}. Oxford University Press.
+\bibitem{langtry2009} Langtry, R. B., and Menter, F. R., 2009. Correlation-based transition modeling for unstructured parallel codes. \textit{AIAA Journal}, 47(12), 2894--2906. \url{https://doi.org/10.2514/1.42362}
+\bibitem{economon2016} Economon, T. D., Palacios, F., Copeland, S. R., Lukaczyk, T. W., and Alonso, J. J., 2016. SU2: An open-source suite for multiphysics simulation and design. \textit{AIAA Journal}, 54(3), 828--846. \url{https://doi.org/10.2514/1.J053800}
+\bibitem{sutherland1893} Sutherland, W., 1893. LII. The viscosity of gases and molecular force. \textit{Philosophical Magazine}, Series 5, 36(223), 507--531. \url{https://doi.org/10.1080/14786449308620508}
+\bibitem{haus2016} Haus, R., Kappel, D., Tellmann, S., Arnold, G., Piccioni, G., Drossart, P., and H\"ausler, B., 2016. Radiative energy balance of Venus based on improved models of the middle and lower atmosphere. \textit{Icarus}, 272, 178--205. \url{https://doi.org/10.1016/j.icarus.2016.02.048}
+\bibitem{peng1976} Peng, D.-Y., and Robinson, D. B., 1976. A new two-constant equation of state. \textit{Industrial \& Engineering Chemistry Fundamentals}, 15(1), 59--64. \url{https://doi.org/10.1021/i160057a011}
+\bibitem{roe1981} Roe, P. L., 1981. Approximate Riemann solvers, parameter vectors, and difference schemes. \textit{Journal of Computational Physics}, 43(2), 357--372. \url{https://doi.org/10.1016/0021-9991(81)90128-5}
+\bibitem{spalart1992} Spalart, P. R., and Allmaras, S. R., 1992. A one-equation turbulence model for aerodynamic flows. \textit{30th AIAA Aerospace Sciences Meeting and Exhibit}, AIAA Paper 1992-0439. \url{https://doi.org/10.2514/6.1992-439}
+\bibitem{rumsey_tmr} Rumsey, C. L., 2025. NASA Langley Turbulence Modeling Resource: 2DN00 2D NACA 0012 Airfoil Validation and Numerical Analysis Cases. NASA Langley Research Center. \url{https://tmbwg.github.io/turbmodels/naca0012numerics_val.html}
+\bibitem{ladson1988} Ladson, C. L., 1988. Effects of independent variation of Mach and Reynolds numbers on the low-speed aerodynamic characteristics of the NACA 0012 airfoil section. NASA TM-4074. \url{https://ntrs.nasa.gov/citations/19880019495}
+\bibitem{celik2008} Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., and Raad, P. E., 2008. Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. \textit{Journal of Fluids Engineering}, 130(7), 078001. \url{https://doi.org/10.1115/1.2960953}
+\bibitem{mccroskey1987} McCroskey, W. J., 1987. A critical assessment of wind tunnel results for the NACA 0012 airfoil. NASA TM-100019 (also AGARD CP-429, 1988). \url{https://ntrs.nasa.gov/citations/19880002254}
+\bibitem{ladson1987a} Ladson, C. L., Hill, A. S., and Johnson, W. G., Jr., 1987. Pressure distributions from high Reynolds number transonic tests of an NACA 0012 airfoil in the Langley 0.3-Meter Transonic Cryogenic Tunnel. NASA TM-100526.
+\bibitem{ladson1987b} Ladson, C. L., and Hill, A. S., 1987. High Reynolds number transonic tests on an NACA 0012 airfoil in the Langley 0.3-Meter Transonic Cryogenic Tunnel. NASA TM-100527.
+\bibitem{jones2008} Jones, L. E., and Sandham, N. D., 2008. Direct numerical simulation of low-Reynolds-number flow over a NACA 0012 airfoil. \textit{Journal of Fluid Mechanics}, 602, 175--207. \url{https://doi.org/10.1017/S0022112008000864}
+\end{thebibliography}
+
+\end{document}

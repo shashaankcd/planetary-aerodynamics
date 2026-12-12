@@ -1,0 +1,14 @@
+[project]
+name = "planetary-aerodynamics"
+version = "1.0.0"
+description = "Boundary screening, dimensional scaling verification, and SU2 NACA 0012 benchmark suite"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

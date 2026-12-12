@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Verified Earth aerodynamic boundary diagnostics ($R_E = 6{,}371.0\,\mathrm{km}$, $C_L = 1.0$, $C_D = 2.0$) comparing analytical 161-knot COESA US76 ($0\text{--}86\,\mathrm{km}$) against 2,001-row NRLMSIS~2.0 ($0\text{--}1{,}000\,\mathrm{km}$) across solar activity levels.}
+\label{tab:earth_verified}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Profile & Case & $h_K^{\mathrm{real}}$ (km) & $E_H^{\mathrm{direct}}$ (km) & $h_{\mathrm{B\acute{e}rend}}$ (km) & $h_{\mathrm{cont}}$ (km) & $Kn_\infty(h_K)$ & $h_{\mathrm{sens}}(10^{-4})$ (km) \\
+\midrule
+COESA US76 & Macro & 76.66 & 12.63$^{\dagger}$ & -- & -- & $9.6\times 10^{-4}$ & -- \\
+NRLMSIS 2.0 (min) & Macro & 75.76 & 16.43 & 115.45 & 89.82 & $9.6\times 10^{-4}$ & 148.08 \\
+NRLMSIS 2.0 (mean) & Macro & 75.93 & 16.84 & 116.11 & 90.46 & $9.7\times 10^{-4}$ & 151.21 \\
+NRLMSIS 2.0 (max) & Macro & 75.75 & 16.44 & 115.73 & 89.96 & $9.6\times 10^{-4}$ & 151.43 \\
+\addlinespace[3pt]
+NRLMSIS 2.0 (min) & Micro & 93.54 & 24.88 & 136.67 & 74.20 & $0.251$ & 220.05 \\
+NRLMSIS 2.0 (mean) & Micro & 94.44 & 24.76 & 137.53 & 74.23 & $0.252$ & 243.72 \\
+NRLMSIS 2.0 (max) & Micro & 93.85 & 24.57 & 136.80 & 74.20 & $0.251$ & 258.78 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\raggedright\footnotesize $^{\dagger}$On COESA US76, leading-order closure gives $12.61\,\mathrm{km}$, and Eq.~\eqref{eq:EH_integral} with the spherical radius-ratio term yields $12.6258\,\mathrm{km}$ (matching direct $h_K^{\mathrm{iso}} - h_K^{\mathrm{real}} = 12.6252\,\mathrm{km}$ within $0.6\,\mathrm{m}$). US76 terminates at $86\,\mathrm{km}$ below $h_{\mathrm{cont}}, h_{\mathrm{B\acute{e}rend}}$, and Micro $h_K$.
+\end{table}

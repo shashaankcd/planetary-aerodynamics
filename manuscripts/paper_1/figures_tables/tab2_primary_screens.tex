@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Conditional radial-equipartition screens ($\Lambda_L = R_p + h$, $C_L = 1.0$) computed by adjacent-point linear interpolation on primary NASA PDS / ESA PSA profiles. Altitudes are in km above each product's stated reference radius $R_0$; sensitivity brackets are deterministic scenarios, \emph{not} statistical confidence intervals.}
+\label{tab:recovered_screens}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llrrrl>{ \raggedright\arraybackslash }p{4.3cm}}
+\toprule
+Body & Product ($R_0$, km) & $m/A$ & $h_K$ (km) & $Kn_\infty$ & Screen & Uncertainty / Sensitivity Status \\
+\midrule
+Titan & HASI V1.1 ($2{,}574.73$) & 100 & 350.02 & $4.0\times 10^{-4}$ & Pass & No entry $\sigma_h$; $\pm 10\%\,\rho$: $344.27\text{--}355.25$ \\
+Titan & HASI V1.1 ($2{,}574.73$) & 5 & 504.27 & $0.109$ & Rarefied & No entry $\sigma_h$; $\pm 10\%\,\rho$: $501.52\text{--}507.77$ \\
+Mars & MPF EDL ($3{,}389.72$) & 100 & 56.65 & $3.4\times 10^{-4}$ & Pass & $\pm 3\sigma_\rho$ env.: $56.46\text{--}56.84$ (above LS) \\
+Mars & MPF EDL ($3{,}389.72$) & 5 & 78.30 & $0.077$ & Rarefied & $\pm 3\sigma_\rho$ env.: $78.16\text{--}78.43$ (above LS) \\
+Venus & PV Day ($6{,}052.00$) & 100 & 102.61 & $6.7\times 10^{-4}$ & Pass & No tabular $\sigma_\rho$ in PDS4 entry file \\
+Venus & PV Day ($6{,}052.00$) & 5 & 115.70 & $0.174$ & Rarefied & No tabular $\sigma_\rho$ in PDS4 entry file \\
+Venus & PV Night ($6{,}052.00$) & 100 & 103.26 & $6.3\times 10^{-4}$ & Pass & Night/North: $103.18\text{--}103.26\,\mathrm{km}$ \\
+Venus & PV Night ($6{,}052.00$) & 5 & 114.10 & $0.154$ & Rarefied & Night/North: $114.10\text{--}115.25\,\mathrm{km}$ \\
+Venus & PV North ($6{,}052.00$) & 100 & 103.18 & $6.6\times 10^{-4}$ & Pass & High-latitude entry ($59.3^\circ\,\mathrm{N}$) \\
+Venus & PV North ($6{,}052.00$) & 5 & 115.25 & $0.162$ & Rarefied & High-latitude entry ($59.3^\circ\,\mathrm{N}$) \\
+Pluto & REX entry ($1{,}187.40$) & 100 & \multicolumn{2}{c}{No root in $[1, 115]$} & -- & $\rho(1\,\mathrm{km}) = 1.05\times 10^{-4} < \rho_K$ \\
+Pluto & REX entry ($1{,}187.40$) & 5 & 77.80 & $0.040$ & Rarefied & $\pm 1\sigma_n$: $71.39\text{--}84.64$; $r_K = 1{,}265.2\,\mathrm{km}$ \\
+Mercury & Exosphere ($2{,}439.70$) & 100, 5 & \multicolumn{2}{c}{No crossing} & Collisionless & $\rho_0 \sim 10^{-15} \ll \rho_K(0)\,\mathrm{kg/m^3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

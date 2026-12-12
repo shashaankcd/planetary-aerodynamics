@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Isolated $10^\circ$ NACA~0012 verification and experimental comparison ($M_\infty = 0.15, Re = 6\times 10^6, T_\infty = 300\,\mathrm{K}$): deeply converged official SU2~v8.6.0 (\texttt{ROE}, \texttt{SA WITHFT2}, no point vortex) across nested NASA Family-I C-grids versus NASA TMR CFL3D benchmarks and primary NASA TM-4074 wind-tunnel data \cite{ladson1988}.}
+\label{tab:p2_10deg_verification}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrrrl}
+\toprule
+Source / Case & Grid ($N$) & Iter & $\log_{10}\rho$ & $C_L$ & $C_D$ & $\max y^+$ ($>1$) & Span ($C_D$) & Status / Offset \\
+\midrule
+SU2 v8.6.0 & Fam.\ I L6 ($14{,}336$) & 1667 & $-13.50$ & 1.08102 & 0.01638 & 5.89 (47/128) & 0.0000\% & Wall fail; $+12.71\%$ \\
+SU2 v8.6.0 & Fam.\ I L5 ($57{,}344$) & 4800 & $-12.79$ & 1.09614 & 0.01319 & 1.88 (51/256) & 0.0001\% & Wall fail; $+3.23\%$ \\
+SU2 v8.6.0 & Fam.\ I L4 ($229{,}376$) & 3700 & $-11.44$ & 1.09689 & 0.01249 & 0.72 (0/512) & 0.0444\% & Wall pass; $+0.99\%$ \\
+\midrule
+CFL3D (no-PV) & Fam.\ I L6 ($14{,}336$) & -- & Mach.\ & 1.08357 & 0.01453 & -- & -- & $C_{Dp}=0.00837$ \\
+CFL3D (no-PV) & Fam.\ I L5 ($57{,}344$) & -- & Mach.\ & 1.09061 & 0.01278 & -- & -- & $C_{Dp}=0.00659$ \\
+CFL3D (no-PV) & Fam.\ I L4 ($229{,}376$) & -- & Mach.\ & 1.09112 & 0.01237 & -- & -- & $C_{Dp}=0.00618$ \\
+CFL3D (no-PV) & Fam.\ I L1 ($14.68\,\mathrm{M}$) & -- & Mach.\ & 1.08906 & 0.01226 & -- & -- & $+0.48$ ct vs.\ PV \\
+\midrule
+Ladson Tab.\ IX & \#80-W grit ($0.05c$) & -- & -- & 1.0586$^\dagger$ & 0.01191$^\dagger$ & -- & -- & $10.12^\circ$: $0.01201$ \\
+Ladson Tab.\ XIII & \#180 grit ($0.05c$) & -- & -- & 1.0626$^\dagger$ & 0.01149$^\dagger$ & -- & -- & $10.18^\circ$: $0.01165$ \\
+Ladson Tab.\ I & Free transition & -- & -- & 1.0689$^\dagger$ & 0.01027$^\dagger$ & -- & -- & $10.18^\circ$: $0.01050$ \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}\raggedright\footnotesize Span ($C_D$) reports relative peak-to-peak drag variation across the final $300$ iterations; CFL3D $C_{Dv} = 0.00616\text{--}0.00620$ across L6--L1. $^\dagger$Linearly interpolated to $\alpha = 10.00^\circ$ in NASA TM-4074 ($Re = 5.95\text{--}6.00\times 10^6$).
+\end{table}

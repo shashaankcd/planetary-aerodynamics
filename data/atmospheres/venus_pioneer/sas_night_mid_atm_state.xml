@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1K00.sch"
+    schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1 https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1K00.xsd">
+    <Identification_Area>
+        <logical_identifier>urn:nasa:pds:pv_sed:data_atm_struct:sas_night_mid_atm_state</logical_identifier>
+        <version_id>1.0</version_id>
+        <title>Pioneer Venus Small Night Probe Atmospheric Structure - Entry Data, Middle Atmospheric State Properties and Trajectory Parameters, 137-70 km</title>
+        <information_model_version>1.20.0.0</information_model_version>
+        <product_class>Product_Observational</product_class>
+    </Identification_Area>
+    <Observation_Area>
+        <Time_Coordinates>
+            <start_date_time>1978-12-09T18:59:27.48Z</start_date_time>
+            <stop_date_time>1978-12-09T18:59:37.26Z</stop_date_time>
+        </Time_Coordinates>
+        <Primary_Result_Summary>
+            <purpose>Science</purpose>
+            <processing_level>Derived</processing_level>
+            <Science_Facets>
+                <discipline_name>Atmospheres</discipline_name>
+                <facet1>Structure</facet1>
+            </Science_Facets>
+        </Primary_Result_Summary>
+        <Investigation_Area>
+            <name>PIONEER VENUS</name>
+            <type>Mission</type>
+            <Internal_Reference>
+                <lid_reference>urn:nasa:pds:context:investigation:mission.pioneer_venus</lid_reference>
+                <reference_type>data_to_investigation</reference_type>
+            </Internal_Reference>
+        </Investigation_Area>
+        <Observing_System>
+            <Observing_System_Component>
+                <name>PIONEER VENUS SMALL PROBE (NIGHT)</name>
+                <type>Host</type>
+                <Internal_Reference>
+                    <lid_reference>urn:nasa:pds:context:instrument_host:spacecraft.pvmp.sp-night</lid_reference>
+                    <reference_type>is_instrument_host</reference_type>
+                </Internal_Reference>
+            </Observing_System_Component>
+            <Observing_System_Component>
+                <name>PIONEER VENUS SMALL PROBE (NIGHT) ATMOSPHERE STRUCTURE EXPERIMENT</name>
+                <type>Instrument</type>
+                <Internal_Reference>
+                    <lid_reference>urn:nasa:pds:context:instrument:pvmp.sp-night.sas</lid_reference>
+                    <reference_type>is_instrument</reference_type>
+                </Internal_Reference>
+            </Observing_System_Component>
+        </Observing_System>
+        <Target_Identification>
+            <name>Venus</name>
+            <type>Planet</type>
+            <Internal_Reference>
+                <lid_reference>urn:nasa:pds:context:target:planet.venus</lid_reference>
+                <reference_type>data_to_target</reference_type>
+            </Internal_Reference>
+        </Target_Identification>
+    </Observation_Area>
+    <Reference_List>
+        <External_Reference>
+            <reference_text>NSSDCA Dataset PSPA-00034, Files 056 and 057</reference_text>
+            <description>
+                The source for this product are files 056 (data description) and 057 (data file with description)
+                in dataset PSPA-00034, Pioneer Venus Special Events Data (SED),
+                held on digital tape at the NASA Space Science Data Coordinated Archive (NSSDCA).
+            </description>
+        </External_Reference>
+    </Reference_List>
+    <File_Area_Observational>
+        <File>
+            <file_name>sas_night_mid_atm_state.csv</file_name>
+        </File>
+        <Table_Delimited>
+            <name>Table</name>
+            <offset unit="byte">0</offset>
+            <parsing_standard_id>PDS DSV 1</parsing_standard_id>
+            <description>
+                This table contains the data of source file 057.
+            </description>
+            <records>40</records>
+            <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+            <field_delimiter>Comma</field_delimiter>
+            <Record_Delimited>
+                <fields>9</fields>
+                <groups>0</groups>
+                <Field_Delimited>
+                    <name>grt_hr_min</name>
+                    <field_number>1</field_number>
+                    <data_type>UTF8_String</data_type>
+                    <description>
+                        Ground-received time (GRT) in hours and minutes UT (HH:MM.mmm).
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>grt_sec</name>
+                    <field_number>2</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>s</unit>
+                    <description>
+                        Ground-received time (GRT) in seconds.
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>altitude</name>
+                    <field_number>3</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>km</unit>
+                    <description>
+                        Probe altitude (ALT)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>velocity</name>
+                    <field_number>4</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>km/s</unit>
+                    <description>
+                        Probe velocity (V)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>gamma</name>
+                    <field_number>5</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>degree</unit>
+                    <description>
+                        Probe path angle below horizontal (GAM)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>Density</name>
+                    <field_number>6</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>kg/m**3</unit>
+                    <description>
+                        Derived density (RHO)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>pressure</name>
+                    <field_number>7</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>millibar</unit>
+                    <description>
+                        Pressure (P)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>temperature</name>
+                    <field_number>8</field_number>
+                    <data_type>ASCII_Real</data_type>
+                    <unit>K</unit>
+                    <description>
+                        Temperature (T)
+                    </description>
+                </Field_Delimited>
+                <Field_Delimited>
+                    <name>comment</name>
+                    <field_number>9</field_number>
+                    <data_type>UTF8_String</data_type>
+                    <description>
+                        Comment, contained in the original source file, about interpolated data
+                    </description>
+                </Field_Delimited>
+            </Record_Delimited>
+        </Table_Delimited>
+    </File_Area_Observational>
+    <File_Area_Observational_Supplemental>
+        <File>
+            <file_name>sas_night_mid_atm_state_descr.txt</file_name>
+        </File>
+        <Stream_Text>
+            <offset unit="byte">0</offset>
+            <parsing_standard_id>7-Bit ASCII Text</parsing_standard_id>
+            <description>
+                This file contains the data description and explanatory text from
+                source files 056 and 057 and header information from source file
+                057 (the last nine lines in this file).
+            </description>
+            <record_delimiter>Carriage-Return Line-Feed</record_delimiter>
+        </Stream_Text>
+    </File_Area_Observational_Supplemental>
+</Product_Observational>
