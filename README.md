@@ -13,9 +13,9 @@ Standalone verification code, primary NASA PDS / ESA PSA atmospheric profiles, N
 
 | Resource | Category | Date | Target Filename / Link | Zenodo DOI |
 | :--- | :--- | :--- | :--- | :--- |
-| **Paper 1 Preprint (v1.0)** | Zenodo Publication (`preprint`) | 2026-12-12 | `Preprint_Paper1_Generalized_Planetary_Aerodynamic_Boundaries_v1.pdf` | `[PENDING_PAPER1_ZENODO_DOI](https://doi.org/10.5281/zenodo.25131765)` |
-| **Paper 2 Preprint (v1.0)** | Zenodo Publication (`preprint`) | 2026-12-12 | `Preprint_Paper2_Cross_Planetary_Aerodynamic_Similarity_NACA0012_v1.pdf` | `[PENDING_PAPER2_ZENODO_DOI](https://doi.org/10.5281/zenodo.25131771)` |
-| **Verification Dataset (v1.0)** | Zenodo Dataset (`dataset`) | 2026-12-12 | `planetary_aerodynamics_verification_dataset_v1.zip` | `[PENDING_DATASET_ZENODO_DOI](https://doi.org/10.5281/zenodo.25131554)` |
+| **Paper 1 Preprint (v1.0)** | Zenodo Publication (`preprint`) | 2026-12-12 | `Preprint_Paper1_Generalized_Planetary_Aerodynamic_Boundaries_v1.pdf` | `[https://doi.org/10.5281/zenodo.25131765]` |
+| **Paper 2 Preprint (v1.0)** | Zenodo Publication (`preprint`) | 2026-12-12 | `Preprint_Paper2_Cross_Planetary_Aerodynamic_Similarity_NACA0012_v1.pdf` | `[https://doi.org/10.5281/zenodo.25131771]` |
+| **Verification Dataset (v1.0)** | Zenodo Dataset (`dataset`) | 2026-12-12 | `planetary_aerodynamics_verification_dataset_v1.zip` | `[https://doi.org/10.5281/zenodo.25131554]` |
 | **Software Repository (v1.0.0)** | GitHub Release / Software | 2026-12-12 | `https://github.com/shashaankcd/planetary-aerodynamics` 
 
 ---
