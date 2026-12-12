@@ -10,8 +10,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-12"
 license: "MIT"
-url: "https://github.com/YOUR-USERNAME/planetary-aerodynamics"
-repository-code: "https://github.com/YOUR-USERNAME/planetary-aerodynamics"
+url: "https://github.com/shashaankcd/planetary-aerodynamics"
+repository-code: "https://github.com/shashaankcd/planetary-aerodynamics"
 keywords:
   - planetary aerodynamics
   - Karman line
